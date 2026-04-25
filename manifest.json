@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Ace Helper (No UI)",
+  "version": "1.1",
+  "description": "Extract problem statement and inject code into Ace Editor",
+  "permissions": ["scripting"],
+  "host_permissions": ["https://skillrack.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://skillrack.com/faces/candidate/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
